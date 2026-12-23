@@ -2,90 +2,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For My Gundi ❤️</title>
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Gundi ❤️</title>
 
-<div id="hearts"></div>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc1d6, #fff0f5);
+    color: #71354d;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    margin-bottom: 22px;
+    color: #b83265;
+    text-shadow: 2px 3px 8px #ffffff;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+    color: #b83265;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 12px auto;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    margin-top: 25px;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    background: #d94b82;
+    color: white;
+    box-shadow: 0 5px 15px #c96a8c66;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    background: #b83265;
+}
+
+.heart {
+    font-size: 45px;
+    animation: heartbeat 1.4s infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.gift {
+    font-size: 75px;
+    margin: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.letter {
+    background: #fff9f6;
+    padding: 25px;
+    border-radius: 22px;
+    max-width: 540px;
+    width: 100%;
+    box-shadow: 0 8px 25px #a64b6c30;
+    border: 2px solid #ffd0df;
+}
+
+.letter p {
+    font-size: 17px;
+    text-align: left;
+    line-height: 1.9;
+}
+
+.signature {
+    text-align: right !important;
+    color: #c13d70;
+    font-weight: bold;
+    margin-top: 20px !important;
+}
+
+.question {
+    font-size: 29px;
+    line-height: 1.5;
+    margin: 20px auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 350px;
+}
+
+#noButton {
+    background: #999;
+}
+
+#celebration {
+    font-size: 60px;
+    margin: 20px;
+}
+
+.small {
+    font-size: 15px;
+    color: #98516c;
+    margin-top: 15px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: rise 6s linear forwards;
+    z-index: 0;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.page > * {
+    position: relative;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
 
 <!-- PAGE 1 -->
 <section class="page active" id="page1">
-  <div class="card">
-    <div class="emoji">💌</div>
-    <h1>meri pyari gundi</h1>
+    <div class="heart">💌</div>
+    <h1>This is for my Gundi</h1>
     <h2>(Rishika) ❤️</h2>
-    <p>Somthing  special than a surprise.</p>
+    <p>A little surprise made with all my love.</p>
     <button onclick="nextPage(2)">Open My Surprise 💗</button>
-  </div>
 </section>
 
 <!-- PAGE 2 -->
 <section class="page" id="page2">
-  <div class="card">
     <h1>A Little Gift For You!</h1>
-    <div class="teddy">🧸</div>
-    <div class="flowers">💐</div>
+
+    <div class="gift">🧸</div>
+    <div class="gift">💐</div>
+
     <h2>For my favourite Gundi ❤️</h2>
     <p>A teddy to hug and flowers to make you smile!</p>
+
     <button onclick="nextPage(3)">Next Surprise 💌</button>
-  </div>
 </section>
 
 <!-- PAGE 3 -->
 <section class="page" id="page3">
-  <div class="card">
-    <div class="emoji">💌</div>
     <h1>My Dearest Gundi ❤️</h1>
 
     <div class="letter">
-We've been together since we were little.
-From playing and laughing to fighting over
-silly things, we've made so many beautiful memories.
+        <p>
+            We've been together since we were little.
+            From playing and laughing to fighting over
+            silly things, we've made so many beautiful
+            memories.
+        </p>
 
-Sometimes we fight, sometimes we annoy each
-other, but you'll always be someone special to me.
+        <p>
+            We've grown up together, shared smiles,
+            silly fights and countless little moments.
+            I don't want our story to end with childhood.
+        </p>
 
+        <p>
+            I don't just want you in my childhood memories.
+            I want you in all my tomorrows. ❤️
+        </p>
 
-
-<b>past or kotha bhabi lav nai  ❤️</b>
-
-forever your bulbul💗
+        <p class="signature">
+            Forever your Bulbul 💗
+        </p>
     </div>
 
-    <button onclick="nextPage(4)">One Last Question 🫣</button>
-  </div>
+    <button onclick="nextPage(4)">One Last Question 💍</button>
 </section>
 
 <!-- PAGE 4 -->
 <section class="page" id="page4">
-  <div class="card">
-    <div class="emoji">🥺❤️</div>
-    <h1>Dom disu buli nabha bibba .</h1>
-    <h2>Will you stay with me forever?</h2>
+    <div class="heart">❤️</div>
 
-    <div class="buttons" id="arena">
-      <button id="yesBtn">YES ❤️</button>
-      <button id="noBtn">NO 🙈</button>
+    <h1>Gundi...</h1>
+
+    <div class="question">
+        Will you stay with me forever?
     </div>
 
-    <p>Think carefully, Gundi! 😂💕</p>
-  </div>
+    <p>Think carefully, Gundi! 🥺💕</p>
+
+    <div class="buttons">
+        <button onclick="sayYes()">YES ❤️</button>
+        <button id="noButton" onclick="sayNo()">NO 🙈</button>
+    </div>
 </section>
 
 <!-- FINAL PAGE -->
-<section class="page" id="finalPage">
-  <div class="card">
-    <div class="emoji">❤️🥹❤️</div>
-    <h1>YAYYYYY!</h1>
+<section class="page" id="page5">
+    <div id="celebration">🎉💗🧸💐</div>
+
+    <h1>YAYYYYY! ❤️</h1>
+
     <h2>I LOVE YOU, GUNDI!</h2>
-    <p>Here's to our childhood memories, silly fights
-    and a lifetime of new memories together.</p>
-    <div class="teddy">🧸💐</div>
-    <h2>YOU & ME, ALWAYS! ❤️</h2>
-  </div>
+
+    <p>
+        Here's to our childhood memories,
+        silly fights and a lifetime of
+        new memories together.
+    </p>
+
+    <h1>YOU & ME, ALWAYS! 💍</h1>
+
+    <p>Forever your Bulbul ❤️</p>
 </section>
+
+<script>
+function nextPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+function sayYes() {
+    nextPage(5);
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function sayNo() {
+    const noButton = document.getElementById("noButton");
+
+    noButton.textContent = "Are you sure? 🥺";
+
+    const x = Math.random() * 100 - 50;
+    const y = Math.random() * 60 - 30;
+
+    noButton.style.transform =
+        "translate(" + x + "px," + y + "px)";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.textContent = ["❤️", "💕", "💗", "💖"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 1000);
+</script>
 
 </body>
 </html>
