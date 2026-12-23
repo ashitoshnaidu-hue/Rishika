@@ -1,0 +1,147 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffb6cc, #ffe0eb, #f8a9ce);
+  min-height: 100vh;
+  overflow: hidden;
+  color: #9b2455;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px 14px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page.active {
+  display: flex;
+  animation: appear 0.7s ease;
+}
+
+.card {
+  background: rgba(255,255,255,0.92);
+  border: 2px solid white;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px #b83b7060;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.emoji {
+  font-size: 75px;
+}
+
+.teddy {
+  font-size: 100px;
+  margin: 15px;
+}
+
+.flowers {
+  font-size: 85px;
+  margin: 10px;
+}
+
+button {
+  background: #ff4388;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 22px;
+  box-shadow: 0 5px 15px #e95c9160;
+  cursor: pointer;
+}
+
+.letter {
+  background: #fff0f5;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px dashed #e68aaf;
+  color: #77314f;
+  text-align: left;
+  line-height: 1.75;
+  font-size: 14px;
+  white-space: pre-line;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.buttons {
+  position: relative;
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+}
+
+#yesBtn {
+  background: #ff3481;
+}
+
+#noBtn {
+  background: #777;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: float 6s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
